@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Great River | Precision Selected Bourbon</title>
+<meta name="description" content="Great River is very small batch and single barrel bourbon, hand-selected by three bourbon-obsessed friends. Always cask strength, never chill-filtered, and no two releases alike.">
+<meta name="theme-color" content="#002D38">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Great River">
+<meta property="og:title" content="Great River | Precision Selected Bourbon">
+<meta property="og:description" content="Very small batch and single barrel bourbon, hand-selected. Always cask strength, never chill-filtered, and no two releases alike.">
+<meta property="og:url" content="https://greatriverwhiskey.com/">
+<meta property="og:image" content="https://greatriverwhiskey.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://greatriverwhiskey.com/">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Public+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --river-ink:#002D38;      /* deep label teal — primary dark bg */
+    --barrel-char:#245368;    /* mid blue-teal — secondary dark bg */
+    --whiskey-amber:#00AEEF;  /* bright label cyan — vivid accent */
+    --old-gold:#C6A555;       /* gold foil accent */
+    --silver:#C7CBCE;         /* silver foil accent */
+    --fog:#E6E7E8;            /* light label gray — text on dark / light section bg */
+    --fog-dim:rgba(230,231,232,0.72);
+    --rust:#00AEEF;           /* stat/highlight accent, mapped to label cyan */
+    --line: rgba(198,165,85,0.35);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--fog);
+    color:var(--river-ink);
+    font-family:'Public Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{font-family:'Fraunces', serif;}
+  .mono{font-family:'Space Mono', monospace; letter-spacing:0.02em;}
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--old-gold);
+  }
+  a{color:inherit;}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 32px;}
+
+  /* HERO */
+  .hero{
+    position:relative; min-height:100vh; background:var(--river-ink); color:var(--fog);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; overflow:hidden; padding:40px 24px;
+  }
+  .hero .ripple{
+    position:absolute; inset:0; opacity:0.5; z-index:-1;
+    background:
+      radial-gradient(ellipse 900px 260px at 20% 85%, rgba(190,152,86,0.10), transparent 70%),
+      radial-gradient(ellipse 700px 220px at 80% 90%, rgba(201,122,62,0.10), transparent 70%);
+    animation: driftRiver 14s ease-in-out infinite alternate;
+  }
+  @keyframes driftRiver{
+    from{ transform: translateX(-30px) scaleX(1); }
+    to{ transform: translateX(30px) scaleX(1.05); }
+  }
+  /* video background layer -- swap the source in the markup for your own creek/stream clip */
+  .hero video{
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover; z-index:0;
+  }
+  .hero .scrim{
+    position:absolute; inset:0; z-index:1;
+    background:
+      linear-gradient(180deg, rgba(18,22,27,0.12) 0%, rgba(18,22,27,0.02) 35%, rgba(18,22,27,0.28) 100%);
+  }
+  .hero .quote{
+    max-width:560px; margin:0 auto 30px; font-style:italic; font-weight:400;
+    font-size:clamp(16px,2vw,19px); color:var(--fog-dim); position:relative; z-index:3;
+  }
+  .hero .quote span{display:block; margin-top:8px; font-style:normal; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--old-gold);}
+  .hero-h1{margin:0; line-height:0; font-size:inherit; font-weight:inherit; position:relative; z-index:3;}
+  .hero-logo{display:block; width:min(735px, 88vw); height:auto;}
+  @media(max-width:640px){ .hero-logo{width:min(420px, 82vw);} }
+  .hero-cta{
+    margin-top:38px; display:inline-flex; align-items:center; gap:10px;
+    font-family:'Space Mono',monospace; font-size:13px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--river-ink); background:var(--old-gold); padding:14px 28px; border-radius:2px;
+    text-decoration:none; position:relative; z-index:3; box-shadow:0 4px 18px rgba(0,0,0,0.35);
+  }
+
+  /* wave shape-divider: clips the video's bottom edge into a wave, revealing the next section's solid color */
+  .hero-wave{
+    position:absolute; left:0; right:0; bottom:0; height:56px; z-index:2;
+    overflow:hidden; pointer-events:none;
+  }
+  .wave-layer{position:absolute; bottom:0; left:0; width:200%; height:100%; animation:waveFlow 26s linear infinite;}
+  @keyframes waveFlow{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+  @media(max-width:640px){
+    .hero-wave{height:34px;}
+    .wave-layer{animation-duration:30s;}
+  }
+
+  section{padding:120px 0; position:relative;}
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;}
+  @media(max-width:760px){ .split{grid-template-columns:1fr;} }
+
+  /* THE RIVER / abundance story */
+  .river-story{background:var(--fog);}
+  .river-story h2{font-size:clamp(30px,4vw,44px); font-weight:500; margin-bottom:22px; line-height:1.15;}
+  .river-story p{max-width:60ch; color:var(--river-ink); font-size:17px;}
+  .river-story p + p{margin-top:16px;}
+  .stat-row{display:flex; gap:48px; margin-top:40px; flex-wrap:wrap;}
+  .stat{border-left:2px solid var(--rust); padding-left:16px;}
+  .story-photo{display:block; width:100%; max-width:440px; height:auto; margin-top:36px; border-radius:2px;}
+  .stat .num{font-family:'Fraunces',serif; font-size:34px; font-weight:500; color:var(--rust);}
+  .stat .lbl{font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(0,45,56,0.6); margin-top:4px;}
+
+  /* FOUNDERS -> BRAND STORY */
+  .founders{background:var(--barrel-char); color:var(--fog); position:relative; overflow:hidden;}
+  .founders-bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;}
+  .founders .head{max-width:640px; margin-bottom:48px;}
+  .founders h2{font-size:clamp(30px,4vw,42px); font-weight:500; color:var(--fog); margin-top:14px; line-height:1.15;}
+  .brand-story{max-width:680px;}
+
+  @media(max-width:640px){
+    /* keep the video near-square instead of stretching tall/narrow to fit all the copy;
+       the text scrolls inside its own fixed-height panel instead */
+    .founders{padding:0; height:98vw; max-height:480px; min-height:380px;}
+    .founders > .wrap{
+      position:relative; z-index:2; height:100%; overflow-y:auto; -webkit-overflow-scrolling:touch;
+      display:flex; flex-direction:column; justify-content:flex-start;
+      padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));
+      background:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.3) 32%, rgba(0,0,0,0.82) 68%, rgba(0,0,0,0.9) 100%);
+    }
+    .founders .head{margin-bottom:16px;}
+    .founders-scroll-cue{
+      display:flex; position:absolute; left:50%; bottom:10px; z-index:3;
+      transform:translateX(-50%); width:30px; height:30px; border-radius:50%;
+      align-items:center; justify-content:center; background:rgba(0,0,0,0.4);
+      pointer-events:none; animation:cueBounce 1.8s ease-in-out infinite;
+    }
+    .founders-scroll-cue svg{width:14px; height:14px;}
+  }
+  @media(min-width:641px){ .founders-scroll-cue{display:none;} }
+  @keyframes cueBounce{
+    0%, 100%{ transform:translateX(-50%) translateY(0); }
+    50%{ transform:translateX(-50%) translateY(5px); }
+  }
+  .brand-story p{font-size:18px; line-height:1.75; color:var(--fog-dim);}
+  .brand-story p + p{margin-top:18px;}
+
+  /* FINDER / current release */
+  .finder{background:var(--river-ink); color:var(--fog);}
+  .finder .head{max-width:640px; margin-bottom:56px;}
+  .finder h2{font-size:clamp(30px,4vw,42px); font-weight:500; color:var(--fog); margin-top:14px; line-height:1.15;}
+  /* carousel */
+  .carousel{position:relative;}
+  .release-grid{display:flex; gap:40px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding:4px 2px 8px; align-items:stretch;}
+  .release-grid::-webkit-scrollbar{display:none;}
+  .release-card{flex:0 0 calc((100% - 80px) / 3); min-width:0; scroll-snap-align:start; display:flex; flex-direction:column;}
+  .release-card .plate{flex:1;}
+  .release-grid:focus-visible{outline:2px solid var(--old-gold); outline-offset:6px;}
+  .car-controls{display:flex; align-items:center; justify-content:center; gap:22px; margin-top:36px;}
+  .car-btn{width:46px; height:46px; border-radius:50%; border:1px solid rgba(198,165,85,0.55); background:transparent; color:var(--old-gold); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s, color .2s, opacity .2s;}
+  .car-btn:hover:not(:disabled){background:var(--old-gold); color:var(--river-ink);}
+  .car-btn:focus-visible{outline:2px solid var(--fog); outline-offset:3px;}
+  .car-btn:disabled{opacity:0.3; cursor:default;}
+  .car-btn svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+  .car-dots{display:flex; gap:10px; align-items:center;}
+  .car-dot{width:9px; height:9px; padding:0; border-radius:50%; border:1px solid var(--silver); background:transparent; cursor:pointer; transition:background .2s, transform .2s;}
+  .car-dot[aria-current="true"]{background:var(--old-gold); border-color:var(--old-gold); transform:scale(1.25);}
+  .car-dot:focus-visible{outline:2px solid var(--fog); outline-offset:3px;}
+  @media(max-width:1000px){ .release-card{flex-basis:calc((100% - 40px) / 2);} }
+  @media(max-width:640px){ .release-grid{gap:20px;} .release-card{flex-basis:86%;} .car-btn{width:42px; height:42px;} }
+  .release-bottle{display:flex; align-items:flex-end; justify-content:center; min-height:280px; margin-bottom:22px;}
+  .release-bottle img{width:auto; height:auto; max-width:100%; max-height:380px; filter:drop-shadow(0 24px 30px rgba(0,0,0,0.5));}
+  .plate{
+    border:1px solid var(--line); padding:32px 28px; border-radius:2px;
+    background:linear-gradient(180deg, rgba(198,165,85,0.05), transparent);
+  }
+  .plate.silver{
+    border-color: rgba(199,203,206,0.4);
+    background:linear-gradient(180deg, rgba(199,203,206,0.06), transparent);
+  }
+  .plate .tag{font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--old-gold);}
+  .plate.silver .tag{color:var(--silver);}
+  .plate h3{font-size:26px; font-weight:500; margin:10px 0 18px; color:var(--fog);}
+  .plate dl{display:grid; grid-template-columns:auto 1fr; gap:8px 16px; font-size:14px; margin-bottom:20px;}
+  .plate dt{color:rgba(230,231,232,0.55);}
+  .plate dd{font-family:'Space Mono',monospace; color:var(--fog); text-align:right;}
+  .plate .notes{font-size:14.5px; color:rgba(230,231,232,0.78); font-style:italic; border-top:1px solid var(--line); padding-top:16px;}
+  .plate.silver .notes{border-top-color: rgba(199,203,206,0.4);}
+
+  /* NEWSLETTER */
+  .letter{background:var(--fog); text-align:center;}
+  .letter h2{font-size:clamp(28px,4vw,38px); font-weight:500; max-width:640px; margin:0 auto 12px; line-height:1.2;}
+  .letter p{color:rgba(0,45,56,0.6); max-width:52ch; margin:0 auto 28px;}
+  .letter form{display:flex; justify-content:center; gap:0; max-width:420px; margin:0 auto; border:1px solid var(--river-ink);}
+  .letter input{flex:1; border:none; background:transparent; padding:16px 18px; font-size:14px; font-family:'Public Sans',sans-serif; color:var(--river-ink);}
+  .letter input:focus{outline:none;}
+  .letter form:focus-within{outline:2px solid var(--river-ink); outline-offset:3px;}
+  .signup-msg{min-height:1.5em; margin-top:16px; font-size:14px; color:var(--river-ink);}
+  .letter button{
+    background:var(--river-ink); color:var(--fog); border:none; padding:16px 24px;
+    font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer;
+  }
+
+  footer{background:var(--barrel-char); color:rgba(230,231,232,0.6); padding:48px 0; text-align:center; font-size:12.5px;}
+  footer .mark{color:var(--old-gold); font-family:'Fraunces',serif; font-size:16px; margin-bottom:10px;}
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    .release-grid{scroll-behavior:auto;}
+    html{scroll-behavior:auto;}
+    .wave-layer, .hero .ripple{animation:none;}
+    .reveal{opacity:1; transform:none; transition:none;}
+  }
+
+  /* AGE GATE */
+  body.gate-locked{overflow:hidden;}
+  #age-gate{
+    position:fixed; inset:0; z-index:999; background:var(--river-ink);
+    display:flex; align-items:center; justify-content:center; padding:24px;
+  }
+  #age-gate.hidden{display:none;}
+  .gate-card{max-width:400px; width:100%; text-align:center; color:var(--fog);}
+  .gate-mark{font-family:'Fraunces',serif; font-size:26px; letter-spacing:0.04em; color:var(--old-gold); margin-bottom:22px;}
+  .gate-card p{font-size:15px; color:var(--fog-dim); margin-bottom:8px;}
+  .gate-card .fine{font-size:12px; color:rgba(230,231,232,0.55); margin-top:22px; line-height:1.5;}
+  .gate-buttons{display:flex; gap:14px; justify-content:center; margin-top:26px;}
+  .gate-buttons button{
+    font-family:'Space Mono',monospace; font-size:12.5px; letter-spacing:0.06em; text-transform:uppercase;
+    padding:13px 22px; border-radius:2px; cursor:pointer; border:1px solid var(--old-gold);
+  }
+  .gate-yes{background:var(--old-gold); color:var(--river-ink);}
+  .gate-no{background:transparent; color:var(--fog-dim);}
+  .gate-denied{max-width:380px; text-align:center; color:var(--fog); display:none;}
+  .gate-denied.show{display:block;}
+</style>
+</head>
+<body class="gate-locked">
+
+<div id="age-gate" role="dialog" aria-modal="true" aria-label="Age verification">
+  <div class="gate-card" id="gate-ask">
+    <div class="gate-mark">GREAT RIVER</div>
+    <p>This site contains information about alcoholic beverages.</p>
+    <p>You must be 21 years of age or older to enter.</p>
+    <div class="gate-buttons">
+      <button class="gate-yes" id="gate-enter">I am 21 or older</button>
+      <button class="gate-no" id="gate-leave">I am under 21</button>
+    </div>
+    <div class="fine">By entering this site you affirm you are of legal drinking age in your location. Please drink responsibly.</div>
+  </div>
+  <div class="gate-denied" id="gate-denied">
+    <div class="gate-mark">GREAT RIVER</div>
+    <p>You must be 21 or older to view this site.</p>
+  </div>
+</div>
+
+
+<section class="hero">
+  <video autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg" aria-hidden="true">
+    <source src="hero-video.mp4" type="video/mp4">
+  </video>
+  <div class="ripple"></div>
+  <div class="scrim"></div>
+  <p class="quote">"No man ever steps in the same river twice, for it's not the same river and he's not the same man."
+    <span>Heraclitus — and every barrel we bottle</span>
+  </p>
+  <h1 class="hero-h1"><img class="hero-logo" src="great-river-logo.svg" width="800" height="800" alt="Great River — Precision Selected Bourbons"></h1>
+  <a href="#story" class="hero-cta">Step into the current →</a>
+
+  <div class="hero-wave">
+    <svg class="wave-layer" viewBox="0 0 2400 40" preserveAspectRatio="none">
+      <path d="M0,20 Q150,9 300,20 T600,20 T900,20 T1200,20 T1500,20 T1800,20 T2100,20 T2400,20 L2400,40 L0,40 Z" fill="#E6E7E8"/>
+    </svg>
+  </div>
+</section>
+
+<section class="river-story reveal" id="story">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">The river</div>
+      <h2>Right now, a river of bourbon is sitting still.</h2>
+      <p>Across Kentucky and other states, rick houses hold more aging whiskey than the market can drink. Barrel after barrel, season after season — far more than any one distillery will ever bottle under its own name.</p>
+      <p>Great River was founded by three bourbon-obsessed friends tired of watching the good stuff stay locked up in that current, either impossible to find, or priced like it was. Between deep industry connections, a relentlessly trained palate, and a refusal to settle for "good enough," we wade into that surplus ourselves, hand-selecting barrels most people will never taste, and bottle them at a price that actually makes sense.</p>
+      <p>No barrel we pull from the river is the same as the last, each release is unique. Every bottle is agreed on by all three of us, together.</p>
+    </div>
+    <div class="story-side">
+      <div class="stat-row">
+        <div class="stat"><div class="num">16M+</div><div class="lbl">Barrels of bourbon aging in Kentucky</div></div>
+        <div class="stat"><div class="num">1</div><div class="lbl">Barrel, never repeated</div></div>
+        <div class="stat"><div class="num">3</div><div class="lbl">Palates, one standard</div></div>
+      </div>
+      <img class="story-photo" src="rickhouse.jpg" width="1200" height="672" alt="Three men standing among stacked barrels inside a rickhouse" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="founders reveal">
+  <video class="founders-bg" autoplay muted loop playsinline poster="founders-poster.jpg" aria-hidden="true">
+    <source src="founders-bg.mp4" type="video/mp4">
+  </video>
+  <div class="founders-scroll-cue" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#E6E7E8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  </div>
+  <div class="wrap" style="position:relative; z-index:2;">
+    <div class="head">
+      <div class="eyebrow">What's in the bottle</div>
+      <h2>If it isn't exceptional, it never makes it into the bottle.</h2>
+    </div>
+    <div class="brand-story">
+      <p>Every bottle of Great River comes down to a single promise: what's inside is worth the pour. We taste, we compare, and we walk away from anything that doesn't measure up.</p>
+      <p>We believe you should know exactly what you're drinking. Every bottle tells you when it was distilled, what went into the mash, where it came from, and how many bottles exist. Authenticity and transparency aren't a slogan for us – it's our guiding principle.</p>
+      <p>Every bottle comes cask-strength. We never chill filter. Nothing gets stripped out, nothing watered down to hide the rough edges. And because no two barrels are alike, no two releases are either.</p>
+    </div>
+  </div>
+</section>
+
+<section class="finder reveal">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Currently flowing</div>
+      <h2>These releases, like the river, won't come around again.</h2>
+    </div>
+    <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Great River releases">
+    <div class="release-grid" id="releaseTrack" tabindex="0" aria-label="Releases, newest first. Use arrow keys or the buttons to browse.">
+
+      <div class="release-card" role="group" aria-roledescription="slide">
+        <div class="release-bottle">
+          <img src="bottle-sb-8yr-oz.webp" width="640" height="979" alt="Great River Single Barrel bourbon bottle, Mr. Oz, 8 year, cask strength">
+        </div>
+        <div class="plate">
+          <div class="tag">Single barrel</div>
+          <h3>"Mr. Oz"</h3>
+          <dl>
+            <dt>Distilled</dt><dd>10/26/2018</dd>
+            <dt>Bottled</dt><dd>10/30/2026</dd>
+            <dt>Age</dt><dd>8 yr</dd>
+            <dt>Mash bill</dt><dd>78% corn, 13% rye, 9% barley</dd>
+            <dt>Location</dt><dd>Kentucky</dd>
+            <dt>Produced</dt><dd>212 bottles</dd>
+            <dt>Alc. by vol.</dt><dd>56.2%</dd>
+            <dt>Proof</dt><dd>112.4</dd>
+          </dl>
+          <p class="notes">Always cask strength. Never chill filtered.</p>
+        </div>
+      </div>
+
+      <div class="release-card" role="group" aria-roledescription="slide">
+        <div class="release-bottle">
+          <img src="bottle-sb-9yr-another.webp" width="640" height="979" alt="Great River Single Barrel bourbon bottle, I'll Have Another, 9 year, cask strength">
+        </div>
+        <div class="plate">
+          <div class="tag">Single barrel</div>
+          <h3>"I'll Have Another"</h3>
+          <dl>
+            <dt>Distilled</dt><dd>10/13/2017</dd>
+            <dt>Bottled</dt><dd>10/28/2026</dd>
+            <dt>Age</dt><dd>9 yr</dd>
+            <dt>Mash bill</dt><dd>75% corn, 21% rye, 4% barley</dd>
+            <dt>Location</dt><dd>Kentucky</dd>
+            <dt>Produced</dt><dd>176 bottles</dd>
+            <dt>Alc. by vol.</dt><dd>63.7%</dd>
+            <dt>Proof</dt><dd>127.4</dd>
+          </dl>
+          <p class="notes">Always cask strength. Never chill filtered.</p>
+        </div>
+      </div>
+
+      <div class="release-card" role="group" aria-roledescription="slide">
+        <div class="release-bottle">
+          <img src="bottle-sb-11yr-talkin.webp" width="640" height="979" alt="Great River Single Barrel bourbon bottle, You Talkin' To Me, 11 year, cask strength">
+        </div>
+        <div class="plate">
+          <div class="tag">Single barrel</div>
+          <h3>"You Talkin' To Me"</h3>
+          <dl>
+            <dt>Distilled</dt><dd>7/14/2015</dd>
+            <dt>Bottled</dt><dd>10/23/2026</dd>
+            <dt>Age</dt><dd>11 yr, 3 mo</dd>
+            <dt>Mash bill</dt><dd>51% corn, 15% rye, 34% malted barley</dd>
+            <dt>Location</dt><dd>Indiana</dd>
+            <dt>Produced</dt><dd>148 bottles</dd>
+            <dt>Alc. by vol.</dt><dd>57.2%</dd>
+            <dt>Proof</dt><dd>114.4</dd>
+          </dl>
+          <p class="notes">Always cask strength. Never chill filtered.</p>
+        </div>
+      </div>
+
+      <div class="release-card" role="group" aria-roledescription="slide">
+        <div class="release-bottle">
+          <img src="bottle-single-barrel-11yr.webp" width="640" height="978" loading="lazy" alt="Great River Single Barrel bourbon bottle, Go Ahead Make My Day, 11 year, cask strength">
+        </div>
+        <div class="plate">
+          <div class="tag">Single barrel</div>
+          <h3>"Go Ahead, Make My Day"</h3>
+          <dl>
+            <dt>Distilled</dt><dd>7/14/2015</dd>
+            <dt>Dumped</dt><dd>9/13/2026</dd>
+            <dt>Bottled</dt><dd>9/15/2026</dd>
+            <dt>Age</dt><dd>11 yr, 2 mo</dd>
+            <dt>Mash bill</dt><dd>51% corn, 15% rye, 34% malted barley</dd>
+            <dt>Location</dt><dd>Lawrenceburg, IN</dd>
+            <dt>Produced</dt><dd>151 bottles</dd>
+            <dt>Alc. by vol.</dt><dd>56.4%</dd>
+            <dt>Proof</dt><dd>112.8</dd>
+          </dl>
+          <p class="notes">Always cask strength. Never chill filtered.</p>
+        </div>
+      </div>
+
+      <div class="release-card" role="group" aria-roledescription="slide">
+        <div class="release-bottle">
+          <img src="bottle-single-barrel.webp" width="640" height="978" loading="lazy" alt="Great River Single Barrel bourbon bottle, Infinity & Beyond, 8 year, cask strength">
+        </div>
+        <div class="plate">
+          <div class="tag">Single barrel</div>
+          <h3>"Infinity &amp; Beyond"</h3>
+          <dl>
+            <dt>Distilled</dt><dd>10/13/2017</dd>
+            <dt>Dumped</dt><dd>9/7/2026</dd>
+            <dt>Bottled</dt><dd>9/9/2026</dd>
+            <dt>Age</dt><dd>8 yr, 10 mo</dd>
+            <dt>Mash bill</dt><dd>75% corn, 21% rye, 4% barley</dd>
+            <dt>Location</dt><dd>Bardstown, KY</dd>
+            <dt>Produced</dt><dd>175 bottles</dd>
+            <dt>Alc. by vol.</dt><dd>63.1%</dd>
+            <dt>Proof</dt><dd>126.2</dd>
+          </dl>
+          <p class="notes">Always cask strength. Never chill filtered.</p>
+        </div>
+      </div>
+
+      <div class="release-card" role="group" aria-roledescription="slide">
+        <div class="release-bottle">
+          <img src="bottle-vsb.webp" width="640" height="978" loading="lazy" alt="Great River Very Small Batch bourbon bottle, 8 year, cask strength">
+        </div>
+        <div class="plate silver">
+          <div class="tag">Very small batch</div>
+          <h3>8 Year — Batch 01</h3>
+          <dl>
+            <dt>Barrel info</dt><dd>6-barrel blend</dd>
+            <dt>Distilled</dt><dd>10/13/2017</dd>
+            <dt>Dumped</dt><dd>9/5/2026</dd>
+            <dt>Bottled</dt><dd>9/8/2026</dd>
+            <dt>Age</dt><dd>8 yr, 10 mo</dd>
+            <dt>Mash bill</dt><dd>75% corn, 21% rye, 4% barley</dd>
+            <dt>Location</dt><dd>Bardstown, KY</dd>
+            <dt>Produced</dt><dd>983 bottles</dd>
+            <dt>Alc. by vol.</dt><dd>63.4%</dd>
+            <dt>Proof</dt><dd>126.8</dd>
+          </dl>
+          <p class="notes">Always cask strength. Never chill filtered.</p>
+        </div>
+      </div>
+
+    </div>
+    <div class="car-controls">
+      <button class="car-btn" id="carPrev" type="button" aria-label="Previous release"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="car-dots" id="carDots"></div>
+      <button class="car-btn" id="carNext" type="button" aria-label="Next release"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="letter reveal">
+  <div class="wrap">
+    <h2>Get word when we tap a new bend in the river.</h2>
+    <p>No mailing list spam — just a note when a new single barrel or very small batch is bottled, before it sells out.</p>
+    <form name="newsletter" id="signup" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="newsletter">
+      <p hidden><label>Leave this empty: <input name="bot-field"></label></p>
+      <input type="email" name="email" required autocomplete="email" placeholder="you@email.com" aria-label="Email address">
+      <button type="submit">Notify me</button>
+    </form>
+    <div class="signup-msg" id="signup-msg" role="status" aria-live="polite"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="mark">GREAT RIVER</div>
+  <div>Straight Bourbon Whiskey · Enjoy responsibly · Must be 21+</div>
+</footer>
+
+<script>
+  // reveal on scroll
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); }
+    });
+  }, {threshold:0.05});
+  document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+
+  // respect reduced-motion: show the poster frame instead of playing video
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('video').forEach(function(v){ v.pause(); });
+  }
+
+  // age gate
+  (function(){
+    var gate = document.getElementById('age-gate');
+    var body = document.body;
+    var KEY = 'gr_age_verified';
+    function remembered(){ try { return localStorage.getItem(KEY) === 'true'; } catch(e){ return false; } }
+    function remember(){ try { localStorage.setItem(KEY, 'true'); } catch(e){} }
+    function open(){ gate.classList.add('hidden'); body.classList.remove('gate-locked'); }
+    if (remembered()){ open(); return; }
+    var enter = document.getElementById('gate-enter');
+    enter.focus();
+    enter.addEventListener('click', function(){ remember(); open(); });
+    document.getElementById('gate-leave').addEventListener('click', function(){
+      document.getElementById('gate-ask').style.display = 'none';
+      document.getElementById('gate-denied').classList.add('show');
+    });
+  })();
+
+  // email signup (Netlify Forms)
+  (function(){
+    var form = document.getElementById('signup');
+    var msg = document.getElementById('signup-msg');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      msg.textContent = 'Sending...';
+      var params = new URLSearchParams();
+      var data = new FormData(form);
+      data.forEach(function(value, key){ params.append(key, value); });
+      fetch('/', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: params.toString()
+      }).then(function(r){
+        if(!r.ok) throw new Error('bad response: ' + r.status);
+        form.reset();
+        msg.textContent = "You're on the list. We'll let you know when the next release is bottled.";
+      }).catch(function(err){
+        msg.textContent = 'Something went wrong. Please try again in a moment.';
+        if (window.console) console.error('Signup form error:', err);
+      });
+    });
+  })();
+
+  // releases carousel
+  (function(){
+    var track=document.getElementById('releaseTrack'); if(!track) return;
+    var cards=Array.prototype.slice.call(track.querySelectorAll('.release-card'));
+    var prev=document.getElementById('carPrev'), next=document.getElementById('carNext'), dotsEl=document.getElementById('carDots');
+    var dots=[];
+    function step(){ return cards.length>1 ? cards[1].offsetLeft-cards[0].offsetLeft : track.clientWidth; }
+    function maxScroll(){ return Math.max(0,track.scrollWidth-track.clientWidth); }
+    function stops(){ return Math.round(maxScroll()/step())+1; }
+    function index(){ return Math.max(0,Math.min(stops()-1,Math.round(track.scrollLeft/step()))); }
+    function go(i){ track.scrollTo({left:Math.min(i*step(),maxScroll()),behavior:'smooth'}); }
+    function build(){
+      var n=stops(); if(dots.length===n) return;
+      dotsEl.innerHTML=''; dots=[];
+      for(var i=0;i<n;i++){ (function(i){
+        var b=document.createElement('button'); b.type='button'; b.className='car-dot';
+        b.setAttribute('aria-label','Show releases, position '+(i+1)+' of '+n);
+        b.addEventListener('click',function(){go(i);}); dotsEl.appendChild(b); dots.push(b);
+      })(i); }
+    }
+    function update(){
+      build();
+      var atEnd=track.scrollLeft>=maxScroll()-4, i=atEnd?dots.length-1:index();
+      dots.forEach(function(d,n){ d.setAttribute('aria-current', n===i?'true':'false'); });
+      prev.disabled=track.scrollLeft<=4; next.disabled=atEnd;
+    }
+    prev.addEventListener('click',function(){ go(index()-1); });
+    next.addEventListener('click',function(){ go(index()+1); });
+    track.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){e.preventDefault(); go(index()+1);}
+      if(e.key==='ArrowLeft'){e.preventDefault(); go(index()-1);}
+    });
+    var t; track.addEventListener('scroll',function(){ clearTimeout(t); t=setTimeout(update,40); },{passive:true});
+    window.addEventListener('resize',update); window.addEventListener('load',update); update();
+  })();
+</script>
+
+</body>
+</html>
